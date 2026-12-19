@@ -1,0 +1,430 @@
+@import "tailwindcss";
+
+@theme {
+  --color-nanou-royal: #2D3E98;
+  --color-nanou-royal-deep: #1B276B;
+  --color-nanou-ocean: #085FAF;
+  --color-nanou-sky: #1BA0DD;
+  --color-nanou-yellow: #FEDC0E;
+  --color-nanou-gold: #F6AC37;
+  --color-nanou-ink: #0C1736;
+  --color-nanou-surface: #F5F7FC;
+  --color-nanou-line: #E2E7F2;
+
+  --font-arabic: "Alexandria", system-ui, -apple-system, sans-serif;
+  --font-french: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display-fr: "Cormorant Garamond", Georgia, serif;
+}
+
+:root {
+  color-scheme: light;
+  scroll-behavior: auto;
+}
+
+html {
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  background-color: #ffffff;
+  color: #0C1736;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, a, select, input, textarea {
+  touch-action: manipulation;
+}
+
+html[lang="ar"] body {
+  font-family: var(--font-arabic);
+}
+
+html[lang="fr"] body {
+  font-family: var(--font-french);
+}
+
+.font-display-fr {
+  font-family: var(--font-display-fr);
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+.font-french {
+  font-family: var(--font-french);
+}
+
+.font-inherit {
+  font-family: inherit;
+}
+
+/* ---------------- Scene 01 & 02: Circular Reveal & Kinetic Typography ---------------- */
+
+@keyframes heroCircleReveal {
+  0% {
+    clip-path: circle(8% at 50% 50%);
+    transform: scale(1.14);
+  }
+  100% {
+    clip-path: circle(145% at 50% 50%);
+    transform: scale(1);
+  }
+}
+
+@keyframes wordRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 112%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes charRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0) scale(0.92);
+    letter-spacing: 0.24em;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    letter-spacing: inherit;
+  }
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes goldenSweep {
+  0% {
+    transform: translate3d(-135%, 0, 0) skewX(-18deg);
+  }
+  100% {
+    transform: translate3d(250%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes finalSweepOnce {
+  0% {
+    opacity: 0;
+    transform: translate3d(-125%, 0, 0) skewX(-18deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(245%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes priceSettlePop {
+  0% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes softGlow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.07);
+  }
+}
+
+@keyframes langCrossFade {
+  0% {
+    opacity: 0.45;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes borderGlowShift {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(254, 220, 14, 0.42), 0 22px 50px rgba(45, 62, 152, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(254, 220, 14, 0.92), 0 28px 68px rgba(246, 172, 55, 0.3);
+  }
+}
+
+.hero-circle-reveal {
+  animation: heroCircleReveal 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-word-rise {
+  display: inline-block;
+  animation: wordRise 0.84s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-char-rise {
+  display: inline-block;
+  animation: charRise 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-up {
+  animation: heroFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 5.5s ease-in-out infinite;
+}
+
+.animate-soft-glow {
+  animation: softGlow 7s ease-in-out infinite;
+}
+
+.lang-morph {
+  animation: langCrossFade 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.price-settle-pop {
+  animation: priceSettlePop 0.52s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.price-final-sweep {
+  animation: finalSweepOnce 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.card-gold-selected {
+  animation: borderGlowShift 2.8s ease-in-out infinite;
+}
+
+.price-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.price-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 36%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(254, 220, 14, 0.28),
+    transparent
+  );
+  transform: translate3d(-135%, 0, 0) skewX(-18deg);
+  animation: goldenSweep 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.btn-gold-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.58),
+    transparent
+  );
+  transform: translate3d(-140%, 0, 0) skewX(-20deg);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-gold-glow:hover::before {
+  transform: translate3d(280%, 0, 0) skewX(-20deg);
+}
+
+/* Large editorial background typography moving softly behind scenes */
+.kinetic-bg-type {
+  -webkit-text-stroke: 1.5px rgba(254, 220, 14, 0.22);
+  color: transparent;
+  letter-spacing: 0.08em;
+}
+
+.kinetic-bg-type-dark {
+  -webkit-text-stroke: 1.5px rgba(45, 62, 152, 0.09);
+  color: transparent;
+  letter-spacing: 0.08em;
+}
+
+/* Progressive scroll reveal fallback classes */
+.reveal-item {
+  transition:
+    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 0.88s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.js-reveal-enabled .reveal-item:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+}
+
+.js-reveal-enabled .reveal-item.reveal-left:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(-34px, 0, 0);
+}
+
+.js-reveal-enabled .reveal-item.reveal-right:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(34px, 0, 0);
+}
+
+.js-reveal-enabled .reveal-item.reveal-scale:not(.is-visible) {
+  opacity: 0;
+  transform: scale(0.93) translate3d(0, 18px, 0);
+}
+
+.js-reveal-enabled .reveal-item.reveal-diagonal:not(.is-visible) {
+  opacity: 0.2;
+  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+  transform: translate3d(0, 16px, 0);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Hide scrollbars cleanly for horizontal filmstrip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.gold-divider-line {
+  background: linear-gradient(90deg, transparent, #FEDC0E, #F6AC37, #FEDC0E, transparent);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-subtle-dots {
+  background-image: radial-gradient(rgba(45, 62, 152, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes modalFade {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-modal-fade {
+  animation: modalFade 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-delay-1 { animation-delay: 120ms; }
+.hero-delay-2 { animation-delay: 260ms; }
+.hero-delay-3 { animation-delay: 420ms; }
+.hero-delay-4 { animation-delay: 560ms; }
+.hero-delay-5 { animation-delay: 700ms; }
+
+/* Pause non-essential animations when tab/app is backgrounded */
+html.page-hidden .animate-gentle-float,
+html.page-hidden .animate-soft-glow,
+html.page-hidden .price-shine::after,
+html.page-hidden .card-gold-selected {
+  animation-play-state: paused !important;
+}
+
+/* Mobile battery & 60fps discipline: keep one-shot cinematic reveals & counters crisp,
+   disable continuous infinite loops and heavy sweeps on phones */
+@media (max-width: 767px) {
+  .animate-soft-glow,
+  .animate-gentle-float,
+  .price-shine::after,
+  .card-gold-selected {
+    animation: none !important;
+  }
+  .btn-gold-glow::before {
+    display: none;
+  }
+  .hero-circle-reveal {
+    animation-duration: 0.95s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  .hero-circle-reveal,
+  .animate-word-rise,
+  .animate-char-rise,
+  .animate-hero-up,
+  .animate-gentle-float,
+  .animate-soft-glow,
+  .animate-modal-fade,
+  .lang-morph,
+  .price-settle-pop,
+  .price-final-sweep,
+  .card-gold-selected,
+  .price-shine::after,
+  .btn-gold-glow::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal-item,
+  .js-reveal-enabled .reveal-item:not(.is-visible),
+  .js-reveal-enabled .reveal-item.reveal-left:not(.is-visible),
+  .js-reveal-enabled .reveal-item.reveal-right:not(.is-visible),
+  .js-reveal-enabled .reveal-item.reveal-scale:not(.is-visible),
+  .js-reveal-enabled .reveal-item.reveal-diagonal:not(.is-visible) {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}
